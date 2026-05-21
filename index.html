@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GiveLife365 — Grant Management</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- TOP HEADER -->
+<div id="top-header">
+  <div class="header-left">
+    <button class="hamburger" onclick="toggleSidebar()">☰</button>
+    <div class="header-logo">
+      <img src="https://www.givelife365.com/wp-content/uploads/2024/01/GL365-Logo-White.png" onerror="this.style.display='none'" alt="">
+      <span class="logo-text">GiveLife<b>365</b></span>
+    </div>
+    <div class="header-module-name" id="header-module-name">Grant Management</div>
+  </div>
+  <div class="header-center">
+    <div class="header-search">
+      
+      <input type="text" placeholder="Search..." id="global-search">
+    </div>
+  </div>
+  <div class="header-right">
+    <button class="hdr-btn" onclick="openModal('modal-new-opportunity')">+</button>
+    <button class="hdr-btn">#9825;</button>
+    <button class="hdr-btn">#9881;</button>
+    <button class="hdr-btn">?</button>
+    <div class="avatar">HR</div>
+  </div>
+</div>
+
+<!-- LAYOUT -->
+<div id="layout">
+
+  <!-- SIDEBAR -->
+  <nav id="sidebar">
+    <div class="nav-group">
+      <div class="nav-item" onclick="navigate('dashboard')"><span class="nav-label">Home</span></div>
+      <div class="nav-item" onclick="navigate('dashboard')"><span class="nav-label">Recent</span><span class="nav-chevron">›</span></div>
+      <div class="nav-item" onclick="navigate('dashboard')"><span class="nav-label">Pinned</span><span class="nav-chevron">›</span></div>
+    </div>
+
+    <div class="nav-section-header" onclick="toggleSection('sec-dashboard')">
+      <span>Dashboard</span><span class="nav-chevron" id="chev-sec-dashboard">∧</span>
+    </div>
+    <div class="nav-section" id="sec-dashboard">
+      <div class="nav-item" onclick="navigate('dashboard')"><span class="nav-label">Summary</span></div>
+    </div>
+
+    <div class="nav-section-header" onclick="toggleSection('sec-funders')">
+      <span>Funders & Contacts</span><span class="nav-chevron" id="chev-sec-funders">∧</span>
+    </div>
+    <div class="nav-section" id="sec-funders">
+      <div class="nav-item" id="nav-funders" onclick="navigate('funders')"><span class="nav-label">Funders</span></div>
+      <div class="nav-item" id="nav-contacts" onclick="navigate('contacts')"><span class="nav-label">Grant Contacts</span></div>
+    </div>
+
+    <div class="nav-section-header" onclick="toggleSection('sec-pipeline')">
+      <span>Grant Pipeline</span><span class="nav-chevron" id="chev-sec-pipeline">∧</span>
+    </div>
+    <div class="nav-section" id="sec-pipeline">
+      <div class="nav-item" id="nav-opportunities" onclick="navigate('opportunities')"><span class="nav-label">Opportunities</span></div>
+      <div class="nav-item" id="nav-applications" onclick="navigate('applications')"><span class="nav-label">Applications</span></div>
+    </div>
+
+    <div class="nav-section-header" onclick="toggleSection('sec-awards')">
+      <span>Awards</span><span class="nav-chevron" id="chev-sec-awards">∧</span>
+    </div>
+    <div class="nav-section" id="sec-awards">
+      <div class="nav-item" id="nav-awards" onclick="navigate('awards')"><span class="nav-label">Awarded Grants</span></div>
+      <div class="nav-item" id="nav-budget" onclick="navigate('budget')"><span class="nav-label">Budget Tracker</span></div>
+    </div>
+
+    <div class="nav-section-header" onclick="toggleSection('sec-compliance')">
+      <span>Compliance</span><span class="nav-chevron" id="chev-sec-compliance">∧</span>
+    </div>
+    <div class="nav-section" id="sec-compliance">
+      <div class="nav-item" id="nav-reports" onclick="navigate('reports')"><span class="nav-label">Grant Reports</span></div>
+      <div class="nav-item" id="nav-deliverables" onclick="navigate('deliverables')"><span class="nav-label">Deliverables</span></div>
+    </div>
+
+    <div class="nav-section-header" onclick="toggleSection('sec-resources')">
+      <span>Resources</span><span class="nav-chevron" id="chev-sec-resources">∧</span>
+    </div>
+    <div class="nav-section" id="sec-resources">
+      <div class="nav-item" id="nav-documents" onclick="navigate('documents')"><span class="nav-label">Documents</span></div>
+      <div class="nav-item" id="nav-activities" onclick="navigate('activities')"><span class="nav-label">Activities & Notes</span></div>
+    </div>
+  </nav>
+
+  <!-- CONTENT -->
+  <div id="content-area">
+
+    <!-- ===== DASHBOARD ===== -->
+    <div id="page-dashboard" class="page active">
+      <div class="page-toolbar">
+        <div class="breadcrumb">Summary</div>
+      </div>
+      <div class="stats-row">
+        <div class="stat-box" onclick="navigate('opportunities')">
+          <div class="stat-num">6</div>
+          <div class="stat-lbl">Active Opportunities</div>
+          <div class="stat-sub">$1.24M in pipeline</div>
+        </div>
+        <div class="stat-box" onclick="navigate('awards')">
+          <div class="stat-num">4</div>
+          <div class="stat-lbl">Awarded Grants</div>
+          <div class="stat-sub">$680,000 total</div>
+        </div>
+        <div class="stat-box warn" onclick="navigate('reports')">
+          <div class="stat-num">3</div>
+          <div class="stat-lbl">Reports Due (30 days)</div>
+          <div class="stat-sub">2 overdue</div>
+        </div>
+        <div class="stat-box warn" onclick="navigate('deliverables')">
+          <div class="stat-num">7</div>
+          <div class="stat-lbl">Deliverables Pending</div>
+          <div class="stat-sub">3 overdue</div>
+        </div>
+        <div class="stat-box" onclick="navigate('funders')">
+          <div class="stat-num">6</div>
+          <div class="stat-lbl">Funders</div>
+          <div class="stat-sub">4 active</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">67%</div>
+          <div class="stat-lbl">Win Rate</div>
+          <div class="stat-sub">4 of 6 decided</div>
+        </div>
+      </div>
+
+      <div class="dash-grid">
+        <div class="dash-card">
+          <div class="dash-card-title">Grant Pipeline</div>
+          <table class="data-table">
+            <thead><tr><th><input type="checkbox"></th><th>Opportunity</th><th>Funder</th><th>Amount</th><th>Stage</th><th>Deadline</th></tr></thead>
+            <tbody>
+              <tr onclick="showOppDetail('opp1')"><td><input type="checkbox" onclick="e=>e.stopPropagation()"></td><td class="link-cell">Youth Education Initiative</td><td>Sunrise Foundation</td><td>$150,000</td><td><span class="badge badge-blue">Full Proposal</span></td><td>Jun 15, 2026</td></tr>
+              <tr onclick="showOppDetail('opp2')"><td><input type="checkbox"></td><td class="link-cell">Community Health Program</td><td>Meridian Trust</td><td>$200,000</td><td><span class="badge badge-orange">LOI Submitted</span></td><td>Jul 1, 2026</td></tr>
+              <tr onclick="showOppDetail('opp3')"><td><input type="checkbox"></td><td class="link-cell">Women Empowerment Fund</td><td>Lakewood Foundation</td><td>$75,000</td><td><span class="badge badge-yellow">Decision Pending</span></td><td>May 30, 2026</td></tr>
+              <tr onclick="showOppDetail('opp5')"><td><input type="checkbox"></td><td class="link-cell">Food Security Grant</td><td>Harvest Foundation</td><td>$90,000</td><td><span class="badge badge-green">Awarded</span></td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-title">(!) Upcoming Deadlines</div>
+          <div class="alert-bar danger">2 grant reports are overdue — action required</div>
+          <table class="data-table">
+            <thead><tr><th>Item</th><th>Type</th><th>Due</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr onclick="navigate('reports')"><td class="link-cell">Q1 Progress Report<br><small>Food Security Grant</small></td><td><span class="badge badge-orange">Report</span></td><td class="overdue">May 15 (!)</td><td><span class="badge badge-red">Overdue</span></td></tr>
+              <tr onclick="navigate('deliverables')"><td class="link-cell">Beneficiary Count — May<br><small>Youth Education</small></td><td><span class="badge badge-teal">Deliverable</span></td><td>May 31</td><td><span class="badge badge-yellow">In Progress</span></td></tr>
+              <tr onclick="showOppDetail('opp1')"><td class="link-cell">Full Proposal Submission<br><small>Youth Education</small></td><td><span class="badge badge-blue">Application</span></td><td>Jun 15</td><td><span class="badge badge-gray">Not Started</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-title">Budget Health</div>
+          <div class="budget-health-row" onclick="showAwardDetail('aw1')">
+            <div class="bh-name link-cell">Food Security Grant</div>
+            <div class="progress-wrap"><div class="progress-bar"><div class="pfill green" style="width:72%"></div></div></div>
+            <div class="bh-pct">72%</div>
+          </div>
+          <div class="budget-health-row" onclick="showAwardDetail('aw3')">
+            <div class="bh-name link-cell">Women Empowerment</div>
+            <div class="progress-wrap"><div class="progress-bar"><div class="pfill red" style="width:94%"></div></div></div>
+            <div class="bh-pct danger-text">94% (!)</div>
+          </div>
+          <div class="budget-health-row" onclick="showAwardDetail('aw2')">
+            <div class="bh-name link-cell">Rural Health Access</div>
+            <div class="progress-wrap"><div class="progress-bar"><div class="pfill blue" style="width:55%"></div></div></div>
+            <div class="bh-pct">55%</div>
+          </div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-title">Recent Activity</div>
+          <div class="act-item"><div class="act-dot green"></div><div><div class="act-text">Food Security Grant <b>awarded</b> — $90,000</div><div class="act-time">Today, 10:32 AM</div></div></div>
+          <div class="act-item"><div class="act-dot orange"></div><div><div class="act-text">LOI submitted to <b>Meridian Trust</b></div><div class="act-time">Yesterday</div></div></div>
+          <div class="act-item"><div class="act-dot red"></div><div><div class="act-text">Q1 Report <b>overdue</b> — Food Security</div><div class="act-time">May 15, 2026</div></div></div>
+          <div class="act-item"><div class="act-dot blue"></div><div><div class="act-text">New contact: <b>Sarah Johnson</b> added</div><div class="act-time">May 18, 2026</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== FUNDERS ===== -->
+    <div id="page-funders" class="page">
+      <div class="page-toolbar">
+        <div class="breadcrumb">Funders ∨</div>
+        <div class="toolbar-actions">
+          <button class="tb-btn" onclick="openModal('modal-new-funder')">+ New</button>
+          <button class="tb-btn"> Delete</button>
+          <button class="tb-btn">↻ Refresh</button>
+        </div>
+        <div class="toolbar-right">
+          <input class="tb-search" placeholder="Search funders..." oninput="filterTable(this,'tbl-funders')">
+        </div>
+      </div>
+      <div class="list-view">
+        <table class="data-table" id="tbl-funders">
+          <thead><tr><th><input type="checkbox"></th><th>Funder Name ∨</th><th>Type ∨</th><th>Focus Area ∨</th><th>Country ∨</th><th>Relationship ∨</th><th>Grants ∨</th><th>Created On ∨</th></tr></thead>
+          <tbody>
+            <tr onclick="showFunderDetail('f1')"><td><input type="checkbox"></td><td class="link-cell">Sunrise Foundation</td><td>Foundation</td><td>Education, Youth</td><td>USA</td><td><span class="badge badge-green">Active</span></td><td>2</td><td>Jan 10, 2026</td></tr>
+            <tr onclick="showFunderDetail('f2')"><td><input type="checkbox"></td><td class="link-cell">Meridian Trust</td><td>Trust</td><td>Health, Community</td><td>USA</td><td><span class="badge badge-orange">Prospect</span></td><td>1</td><td>Feb 3, 2026</td></tr>
+            <tr onclick="showFunderDetail('f3')"><td><input type="checkbox"></td><td class="link-cell">Lakewood Foundation</td><td>Foundation</td><td>Women, Empowerment</td><td>Canada</td><td><span class="badge badge-green">Active</span></td><td>3</td><td>Dec 15, 2025</td></tr>
+            <tr onclick="showFunderDetail('f4')"><td><input type="checkbox"></td><td class="link-cell">TechBridge Grants</td><td>Corporate</td><td>Digital, Technology</td><td>USA</td><td><span class="badge badge-green">Active</span></td><td>1</td><td>Mar 1, 2026</td></tr>
+            <tr onclick="showFunderDetail('f5')"><td><input type="checkbox"></td><td class="link-cell">Harvest Foundation</td><td>Foundation</td><td>Food Security</td><td>USA</td><td><span class="badge badge-green">Active</span></td><td>2</td><td>Nov 20, 2025</td></tr>
+            <tr onclick="showFunderDetail('f6')"><td><input type="checkbox"></td><td class="link-cell">Pinnacle Social Fund</td><td>Government</td><td>Social Services</td><td>India</td><td><span class="badge badge-gray">Lapsed</span></td><td>1</td><td>Oct 5, 2025</td></tr>
+          </tbody>
+        </table>
+        <div class="row-count">Rows: 6</div>
+      </div>
+    </div>
+
+    <!-- ===== FUNDER DETAIL ===== -->
+    <div id="page-funder-detail" class="page">
+      <div class="page-toolbar">
+        <div class="breadcrumb"><span class="link-cell" onclick="navigate('funders')">Funders</span> › <span id="fd-breadcrumb">Sunrise Foundation</span></div>
+        <div class="toolbar-actions">
+          <button class="tb-btn tb-primary"> Save</button>
+          <button class="tb-btn"> Delete</button>
+          <button class="tb-btn" onclick="navigate('funders')">x Discard</button>
+        </div>
+      </div>
+      <div class="detail-header-bar">
+        <div class="detail-title-block">
+          <div class="detail-main-title" id="fd-name">Sunrise Foundation</div>
+          <div class="detail-sub-title" id="fd-sub">Foundation · Education, Youth · USA</div>
+        </div>
+        <span class="badge badge-green" id="fd-status-badge">Active</span>
+      </div>
+      <div class="tabs-bar">
+        <div class="tab active" onclick="switchTab(this,'fdt-summary')">Summary</div>
+        <div class="tab" onclick="switchTab(this,'fdt-grants')">Grant History</div>
+        <div class="tab" onclick="switchTab(this,'fdt-contacts')">Contacts</div>
+        <div class="tab" onclick="switchTab(this,'fdt-activity')">Activity</div>
+      </div>
+      <div id="fdt-summary" class="tab-content">
+        <div class="form-section-grid">
+          <div class="form-section">
+            <div class="form-section-title">Funder Information</div>
+            <div class="field-row"><div class="field-group"><div class="field-lbl">Funder Name</div><div class="field-val" id="fd-name2">Sunrise Foundation</div></div><div class="field-group"><div class="field-lbl">Type</div><div class="field-val" id="fd-type">Foundation</div></div></div>
+            <div class="field-row"><div class="field-group"><div class="field-lbl">Country</div><div class="field-val" id="fd-country">USA</div></div><div class="field-group"><div class="field-lbl">Application Cycle</div><div class="field-val" id="fd-cycle">Annual</div></div></div>
+            <div class="field-row"><div class="field-group"><div class="field-lbl">Focus Areas</div><div class="field-val" id="fd-focus">Education, Youth</div></div><div class="field-group"><div class="field-lbl">Relationship Status</div><div class="field-val" id="fd-rel">Active</div></div></div>
+            <div class="field-row"><div class="field-group"><div class="field-lbl">Typical Grant Min</div><div class="field-val" id="fd-min">$50,000</div></div><div class="field-group"><div class="field-lbl">Typical Grant Max</div><div class="field-val" id="fd-max">$200,000</div></div></div>
+            <div class="field-row"><div class="field-group"><div class="field-lbl">Website</div><div class="field-val link-cell" id="fd-web">sunrisefoundation.org</div></div><div class="field-group"><div class="field-lbl">Email</div><div class="field-val" id="fd-email">grants@sunrisefoundation.org</div></div></div>
+          </div>
+          <div class="form-section">
+            <div class="form-section-title">Notes</div>
+            <div class="notes-box" id="fd-notes">Sunrise Foundation prefers detailed impact metrics. Program officer Sarah Johnson is responsive via email. Annual deadline is typically in June. They favour multi-year applications.</div>
+          </div>
+        </div>
+      </div>
+      <div id="fdt-grants" class="tab-content" style="display:none">
+        <div class="page-toolbar" style="margin-bottom:10px">
+          <button class="tb-btn" onclick="navigate('opportunities')">+ New Opportunity</button>
+        </div>
+        <table class="data-table">
+          <thead><tr><th><input type="checkbox"></th><th>Grant Name</th><th>Type</th><th>Amount</th><th>Year</th><th>Stage</th></tr></thead>
+          <tbody>
+            <tr onclick="showOppDetail('opp1')"><td><input type="checkbox"></td><td class="link-cell">Youth Education Initiative</td><td>Project</td><td>$150,000</td><td>2026</td><td><span class="badge badge-blue">Full Proposal</span></td></tr>
+            <tr onclick="showAwardDetail('aw4')"><td><input type="checkbox"></td><td class="link-cell">After School Program</td><td>Project</td><td>$120,000</td><td>2025</td><td><span class="badge badge-gray">Completed</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div id="fdt-contacts" class="tab-content" style="display:none">
+        <div class="page-toolbar" style="margin-bottom:10px">
+          <button class="tb-btn" onclick="openModal('modal-new-contact')">+ New Contact</button>
+        </div>
+        <table class="data-table">
+          <thead><tr><th><input type="checkbox"></th><th>Name</th><th>Role</th><th>Email</th><th>Phone</th></tr></thead>
+          <tbody>
+            <tr><td><input type="checkbox"></td><td class="link-cell">Sarah Johnson</td><td>Program Officer</td><td>sarah.j@sunrisefoundation.org</td><td>+1 (415) 555-0182</td></tr>
+            <tr><td><input type="checkbox"></td><td class="link-cell">Mark Chen</td><td>Grants Manager</td><td>m.chen@sunrisefoundation.org</td><td>+1 (415) 555-0199</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div id="fdt-activity" class="tab-content" style="display:none">
+        <div class="act-item"><div class="act-dot blue"></div><div><div class="act-text"><b>Call</b> — Discussed program alignment with Sarah Johnson</div><div class="act-time">May 12, 2026 · Arjun Kumar</div></div></div>
+        <div class="act-item"><div class="act-dot green"></div><div><div class="act-text"><b>LOI Submitted</b> — Confirmation #SRF-2026-0184</div><div class="act-time">Apr 1, 2026 · Arjun Kumar</div></div></div>
+      </div>
+    </div>
+
+    <!-- ===== CONTACTS ===== -->
+    <div id="page-contacts" class="page">
+      <div class="page-toolbar">
+        <div class="breadcrumb">Grant Contacts ∨</div>
+        <div class="toolbar-actions">
+          <button class="tb-btn" onclick="openModal('modal-new-contact')">+ New</button>
+          <button class="tb-btn"> Delete</button>
+          <button class="tb-btn">↻ Refresh</button>
+        </div>
+        <div class="toolbar-right"><input class="tb-search" placeholder="Search contacts..." oninput="filterTable(this,'tbl-contacts')"></div>
+      </div>
+      <div class="list-view">
+        <table class="data-table" id="tbl-contacts">
+          <thead><tr><th><input type="checkbox"></th><th>Full Name ∨</th><th>Role ∨</th><th>Funder ∨</th><th>Email ∨</th><th>Phone ∨</th><th>Created On ∨</th></tr></thead>
+          <tbody>
+            <tr><td><input type="checkbox"></td><td class="link-cell">Sarah Johnson</td><td>Program Officer</td><td class="link-cell" onclick="showFunderDetail('f1')">Sunrise Foundation</td><td>sarah.j@sunrisefoundation.org</td><td>+1 (415) 555-0182</td><td>Jan 12, 2026</td></tr>
+            <tr><td><input type="checkbox"></td><td class="link-cell">Mark Chen</td><td>Grants Manager</td><td class="link-cell" onclick="showFunderDetail('f1')">Sunrise Foundation</td><td>m.chen@sunrisefoundation.org</td><td>+1 (415) 555-0199</td><td>Jan 12, 2026</td></tr>
+            <tr><td><input type="checkbox"></td><td class="link-cell">Dr. Priya Nair</td><td>Program Officer</td><td class="link-cell" onclick="showFunderDetail('f2')">Meridian Trust</td><td>p.nair@meridiantrust.org</td><td>+1 (212) 555-0341</td><td>Feb 5, 2026</td></tr>
+            <tr><td><input type="checkbox"></td><td class="link-cell">James Kowalski</td><td>Executive Director</td><td class="link-cell" onclick="showFunderDetail('f3')">Lakewood Foundation</td><td>jkowalski@lakewood.ca</td><td>+1 (604) 555-0278</td><td>Dec 18, 2025</td></tr>
+            <tr><td><input type="checkbox"></td><td class="link-cell">Anita Desai</td><td>Finance Officer</td><td class="link-cell" onclick="showFunderDetail('f4')">TechBridge Grants</td><td>a.desai@techbridge.org</td><td>+1 (650) 555-0413</td><td>Mar 3, 2026</td></tr>
+            <tr><td><input type="checkbox"></td><td class="link-cell">Robert Osei</td><td>Program Officer</td><td class="link-cell" onclick="showFunderDetail('f5')">Harvest Foundation</td><td>r.osei@harvestfdn.org</td><td>+1 (312) 555-0567</td><td>Nov 22, 2025</td></tr>
+          </tbody>
+        </table>
+        <div class="row-count">Rows: 6</div>
+      </div>
+    </div>
+
+    <!-- ===== OPPORTUNITIES ===== -->
+    <div id="page-opportunities" class="page">
+      <div class="page-toolbar">
+        <div class="breadcrumb">Grant Opportunities ∨</div>
+        <div class="toolbar-actions">
+          <button class="tb-btn" onclick="openModal('modal-new-opportunity')">+ New</button>
+          <button class="tb-btn"> Delete</button>
+          <button class="tb-btn">↻ Refresh</button>
+          <button class="tb-btn" onclick="toggleKanban()"> Kanban</button>
+        </div>
+        <div class="toolbar-right"><input class="tb-search" placeholder="Search..." oninput="filterTable(this,'tbl-opps')"></div>
+      </div>
+
+      <div id="opp-list-view" class="list-view">
+        <table class="data-table" id="tbl-opps">
+          <thead><tr><th><input type="checkbox"></th><th>Opportunity Title ∨</th><th>Funder ∨</th><th>Amount ∨</th><th>Type ∨</th><th>Stage ∨</th><th>Deadline ∨</th><th>Staff ∨</th></tr></thead>
+          <tbody>
+            <tr onclick="showOppDetail('opp1')"><td><input type="checkbox"></td><td class="link-cell">Youth Education Initiative</td><td class="link-cell" onclick="event.stopPropagation();showFunderDetail('f1')">Sunrise Foundation</td><td>$150,000</td><td>Project</td><td><span class="badge badge-blue">Full Proposal</span></td><td>Jun 15, 2026</td><td>A. Kumar</td></tr>
+            <tr onclick="showOppDetail('opp2')"><td><input type="checkbox"></td><td class="link-cell">Community Health Program</td><td class="link-cell" onclick="event.stopPropagation();showFunderDetail('f2')">Meridian Trust</td><td>$200,000</td><td>Program</td><td><span class="badge badge-orange">LOI Submitted</span></td><td>Jul 1, 2026</td><td>R. Sharma</td></tr>
+            <tr onclick="showOppDetail('opp3')"><td><input type="checkbox"></td><td class="link-cell">Women Empowerment Fund</td><td class="link-cell" onclick="event.stopPropagation();showFunderDetail('f3')">Lakewood Foundation</td><td>$75,000</td><td>Project</td><td><span class="badge badge-yellow">Decision Pending</span></td><td>May 30, 2026</td><td>N. Patel</td></tr>
+            <tr onclick="showOppDetail('opp4')"><td><input type="checkbox"></td><td class="link-cell">Digital Literacy Project</td><td class="link-cell" onclick="event.stopPropagation();showFunderDetail('f4')">TechBridge Grants</td><td>$120,000</td><td>Capacity</td><td><span class="badge badge-gray">Prospect</span></td><td>Aug 10, 2026</td><td>A. Kumar</td></tr>
+            <tr onclick="showOppDetail('opp5')"><td><input type="checkbox"></td><td class="link-cell">Food Security Grant</td><td class="link-cell" onclick="event.stopPropagation();showFunderDetail('f5')">Harvest Foundation</td><td>$90,000</td><td>Program</td><td><span class="badge badge-green">Awarded</span></td><td>—</td><td>R. Sharma</td></tr>
+            <tr onclick="showOppDetail('opp6')"><td><input type="checkbox"></td><td class="link-cell">Rural Health Access</td><td class="link-cell" onclick="event.stopPropagation();showFunderDetail('f2')">Meridian Trust</td><td>$65,000</td><td>Project</td><td><span class="badge badge-green">Awarded</span></td><td>—</td><td>N. Patel</td></tr>
+          </tbody>
+        </table>
+        <div class="row-count">Rows: 6</div>
+      </div>
+
+      <div id="opp-kanban-view" style="display:none;padding:16px;overflow-x:auto">
+        <div class="kanban-board">
+          <div class="kanban-col"><div class="kanban-col-hdr">Prospect <span class="k-count">1</span></div>
+            <div class="kanban-card" onclick="showOppDetail('opp4')"><div class="kc-title">Digital Literacy Project</div><div class="kc-funder">TechBridge Grants</div><div class="kc-amt">$120,000</div><div class="kc-date">Deadline: Aug 10, 2026</div></div>
+          </div>
+          <div class="kanban-col"><div class="kanban-col-hdr">LOI Submitted <span class="k-count">1</span></div>
+            <div class="kanban-card" onclick="showOppDetail('opp2')"><div class="kc-title">Community Health Program</div><div class="kc-funder">Meridian Trust</div><div class="kc-amt">$200,000</div><div class="kc-date">Deadline: Jul 1, 2026</div></div>
+          </div>
+          <div class="kanban-col"><div class="kanban-col-hdr">Full Proposal <span class="k-count">1</span></div>
+            <div class="kanban-card" onclick="showOppDetail('opp1')"><div class="kc-title">Youth Education Initiative</div><div class="kc-funder">Sunrise Foundation</div><div class="kc-amt">$150,000</div><div class="kc-date">Deadline: Jun 15, 2026</div></div>
+          </div>
+          <div class="kanban-col"><div class="kanban-col-hdr">Decision Pending <span class="k-count">1</span></div>
+            <div class="kanban-card" onclick="showOppDetail('opp3')"><div class="kc-title">Women Empowerment Fund</div><div class="kc-funder">Lakewood Foundation</div><div class="kc-amt">$75,000</div><div class="kc-date">Deadline: May 30, 2026</div></div>
+          </div>
+          <div class="kanban-col"><div class="kanban-col-hdr">Awarded <span class="k-count">2</span></div>
+            <div class="kanban-card" onclick="showOppDetail('opp5')"><div class="kc-title">Food Security Grant</div><div class="kc-funder">Harvest Foundation</div><div class="kc-amt">$90,000</div></div>
+            <div class="kanban-card" onclick="showOppDetail('opp6')"><div class="kc-title">Rural Health Access</div><div class="kc-funder">Meridian Trust</div><div class="kc-amt">$65,000</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== OPPORTUNITY DETAIL ===== -->
+    <div id="page-opp-detail" class="page">
+      <div class="page-toolbar">
+        <div class="breadcrumb"><span class="link-cell" onclick="navigate('opportunities')">Opportunities</span> › <span id="od-breadcrumb">Youth Education Initiative</span></div>
+        <div class="toolbar-actions">
+          <button class="tb-btn tb-primary"> Save</button>
+          <button class="tb-btn" id="od-advance-btn" onclick="advanceStage()">→ Advance Stage</button>
+          <button class="tb-btn"> Delete</button>
+        </div>
+      </div>
+      <div class="detail-header-bar">
+        <div class="detail-title-block">
+          <div class="detail-main-title" id="od-title">Youth Education Initiative</div>
+          <div class="detail-sub-title"><span class="link-cell" id="od-funder-link" onclick="">Sunrise Foundation</span> · Project Grant</div>
+        </div>
+        <span class="badge badge-blue" id="od-stage-badge">Full Proposal</span>
+      </div>
+      <div class="tabs-bar">
+        <div class="tab active" onclick="switchTab(this,'odt-summary')">Summary</div>
+        <div class="tab" onclick="switchTab(this,'odt-application')">Application</div>
+        <div class="tab" onclick="switchTab(this,'odt-documents')">Documents</div>
+        <div class="tab" onclick="switchTab(this,'odt-activity')">Activity</div>
+      </div>
+      <div id="odt-summary" class="tab-content">
+        <div class="form-section-grid">
+          <div class="form-section">
+            <div class="form-section-title">Grant Details</div>
+            <div class="field-row"><div class="field-group"><div class="field-lbl">Amount Requested</div><div class="field-val primary-val" id="od-amount">$150,000</div></div><div class="field-group"><div class="field-lbl">Grant Type</div><div class="field-val" id="od-type">Project Grant</div></div></div>
+            <div class="field-row"><div class="field-group"><div class="field-lbl">LOI Deadline</div><div class="field-val" id="od-loi">May 1, 2026</div></div><div class="field-group"><div class="field-lbl">Application Deadline</div><div class="field-val" id="od-deadline">Jun 15, 2026</div></div></div>
+            <div class="field-row"><div class="field-group"><div class="field-lbl">Assigned Staff</div><div class="field-val" id="od-staff">Arjun Kumar</div></div><div class="field-group"><div class="field-lbl">Probability</div><div class="field-val" id="od-prob">65%</div></div></div>
+            <div class="field-row"><div class="field-group"><div class="field-lbl">Fiscal Year</div><div class="field-val">FY2026</div></div><div class="field-group"><div class="field-lbl">Multi-Year</div><div class="field-val">Yes — 2 years</div></div></div>
+          </div>
+          <div class="form-section">
+            <div class="form-section-title">Stage Timeline</div>
+            <div class="stage-timeline" id="od-timeline"></div>
+          </div>
+        </div>
+      </div>
+      <div id="odt-application" class="tab-content" style="display:none">
+        <div class="form-section">
+          <div class="form-section-title">Application Details</div>
+          <div class="field-row"><div class="field-group"><div class="field-lbl">Submission Method</div><div class="field-val">Online Portal</div></div><div class="field-group"><div class="field-lbl">Portal URL</div><div class="field-val link-cell">grants.sunrisefoundation.org</div></div></div>
+          <div class="field-row"><div class="field-group"><div class="field-lbl">Reference Number</div><div class="field-val">SRF-2026-0184</div></div><div class="field-group"><div class="field-lbl">Submission Date</div><div class="field-val">—</div></div></div>
+        </div>
+      </div>
+      <div id="odt-documents" class="tab-content" style="display:none">
+        <table class="data-table">
+          <thead><tr><th><input type="checkbox"></th><th>Document</th><th>Type</th><th>Version</th><th>Date</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr onclick="navigate('documents')"><td><input type="checkbox"></td><td class="link-cell">Youth_Education_LOI_v2.pdf</td><td><span class="badge badge-orange">LOI</span></td><td>v2</td><td>Apr 1, 2026</td><td><button class="tb-btn">Download</button></td></tr>
+            <tr onclick="navigate('documents')"><td><input type="checkbox"></td><td class="link-cell">Full_Proposal_DRAFT.docx</td><td><span class="badge badge-blue">Proposal</span></td><td>Draft</td><td>May 15, 2026</td><td><button class="tb-btn">Download</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div id="odt-activity" class="tab-content" style="display:none">
+        <div class="act-item"><div class="act-dot blue"></div><div><div class="act-text"><b>Call</b> — Spoke with Sarah Johnson about outcome metrics</div><div class="act-time">May 12, 2026 · Arjun Kumar</div></div></div>
+        <div class="act-item"><div class="act-dot green"></div><div><div class="act-text"><b>LOI Submitted</b> — Confirmation #SRF-2026-0184</div><div class="act-time">Apr 1, 2026 · Arjun Kumar</div></div></div>
+      </div>
+    </div>
+
+    <!-- ===== APPLICATIONS ===== -->
+    <div id="page-applications" class="page">
+      <div class="page-toolbar">
+        <div class="breadcrumb">Grant Applications ∨</div>
+        <div class="toolbar-actions"><button class="tb-btn" onclick="openModal('modal-new-opportunity')">+ New</button><button class="tb-btn">↻ Refresh</button></div>
+        <div class="toolbar-right"><input class="tb-search" placeholder="Search..."></div>
+      </div>
+      <div class="list-view">
+        <table class="data-table">
+          <thead><tr><th><input type="checkbox"></th><th>Application ∨</th><th>Funder ∨</th><th>Amount ∨</th><th>LOI Date ∨</th><th>Submitted ∨</th><th>Method ∨</th><th>Status ∨</th></tr></thead>
+          <tbody>
+            <tr onclick="showOppDetail('opp1')"><td><input type="checkbox"></td><td class="link-cell">Youth Education Initiative</td><td class="link-cell" onclick="event.stopPropagation();showFunderDetail('f1')">Sunrise Foundation</td><td>$150,000</td><td>Apr 1, 2026</td><td>—</td><td>Online Portal</td><td><span class="badge badge-blue">In Progress</span></td></tr>
+            <tr onclick="showOppDetail('opp2')"><td><input type="checkbox"></td><td class="link-cell">Community Health Program</td><td class="link-cell" onclick="event.stopPropagation();showFunderDetail('f2')">Meridian Trust</td><td>$200,000</td><td>May 5, 2026</td><td>—</td><td>Email</td><td><span class="badge badge-orange">LOI Submitted</span></td></tr>
+            <tr onclick="showOppDetail('opp3')"><td><input type="checkbox"></td><td class="link-cell">Women Empowerment Fund</td><td class="link-cell" onclick="event.stopPropagation();showFunderDetail('f3')">Lakewood Foundation</td><td>$75,000</td><td>Mar 10, 2026</td><td>Apr 15, 2026</td><td>Online Portal</td><td><span class="badge badge-yellow">Under Review</span></td></tr>
+            <tr onclick="showOppDetail('opp5')"><td><input type="checkbox"></td><td class="link-cell">Food Security Grant</td><td class="link-cell" onclick="event.stopPropagation();showFunderDetail('f5')">Harvest Foundation</td><td>$90,000</td><td>Jan 20, 2026</td><td>Feb 28, 2026</td><td>Online Portal</td><td><span class="badge badge-green">Approved</span></td></tr>
+            <tr onclick="showOppDetail('opp6')"><td><input type="checkbox"></td><td class="link-cell">Rural Health Access</td><td class="link-cell" onclick="event.stopPropagation();showFunderDetail('f2')">Meridian Trust</td><td>$65,000</td><td>Dec 15, 2025</td><td>Jan 30, 2026</td><td>Email</td><td><span class="badge badge-green">Approved</span></td></tr>
+          </tbody>
+        </table>
+        <div class="row-count">Rows: 5</div>
+      </div>
+    </div>
+
+    <!-- ===== AWARDED GRANTS ===== -->
+    <div id="page-awards" class="page">
+      <div class="page-toolbar">
+        <div class="breadcrumb">Awarded Grants ∨</div>
+        <div class="toolbar-actions"><button class="tb-btn">+ New</button><button class="tb-btn">↻ Refresh</button></div>
+        <div class="toolbar-right"><input class="tb-search" placeholder="Search awards..." oninput="filterTable(this,'tbl-awards')"></div>
+      </div>
+      <div class="list-view">
+        <table class="data-table" id="tbl-awards">
+          <thead><tr><th><input type="checkbox"></th><th>Award Name ∨</th><th>Funder ∨</th><th>Amount ∨</th><th>Period ∨</th><th>Fund Type ∨</th><th>% Spent ∨</th><th>Status ∨</th></tr></thead>
+          <tbody>
+            <tr onclick="showAwardDetail('aw1')"><td><input type="checkbox"></td><td class="link-cell">Food Security Grant</td><td class="link-cell" onclick="event.stopPropagation();showFunderDetail('f5')">Harvest Foundation</td><td>$90,000</td><td>Apr 2026 – Mar 2027</td><td>Restricted</td><td><div class="inline-progress"><div class="progress-bar"><div class="pfill green" style="width:72%"></div></div><span>72%</span></div></td><td><span class="badge badge-green">Active</span></td></tr>
+            <tr onclick="showAwardDetail('aw2')"><td><input type="checkbox"></td><td class="link-cell">Rural Health Access</td><td class="link-cell" onclick="event.stopPropagation();showFunderDetail('f2')">Meridian Trust</td><td>$65,000</td><td>Mar 2026 – Feb 2027</td><td>Unrestricted</td><td><div class="inline-progress"><div class="progress-bar"><div class="pfill blue" style="width:55%"></div></div><span>55%</span></div></td><td><span class="badge badge-green">Active</span></td></tr>
+            <tr onclick="showAwardDetail('aw3')"><td><input type="checkbox"></td><td class="link-cell">Women Empowerment Fund</td><td class="link-cell" onclick="event.stopPropagation();showFunderDetail('f3')">Lakewood Foundation</td><td>$75,000</td><td>Jan 2026 – Dec 2026</td><td>Restricted</td><td><div class="inline-progress"><div class="progress-bar"><div class="pfill red" style="width:94%"></div></div><span class="danger-text">94% (!)</span></div></td><td><span class="badge badge-green">Active</span></td></tr>
+            <tr onclick="showAwardDetail('aw4')"><td><input type="checkbox"></td><td class="link-cell">After School Program</td><td class="link-cell" onclick="event.stopPropagation();showFunderDetail('f1')">Sunrise Foundation</td><td>$120,000</td><td>Jan 2025 – Dec 2025</td><td>Restricted</td><td><div class="inline-progress"><div class="progress-bar"><div class="pfill green" style="width:100%"></div></div><span>100%</span></div></td><td><span class="badge badge-gray">Completed</span></td></tr>
+          </tbody>
+        </table>
+        <div class="row-count">Rows: 4</div>
+      </div>
+    </div>
+
+    <!-- ===== AWARD DETAIL ===== -->
+    <div id="page-award-detail" class="page">
+      <div class="page-toolbar">
+        <div class="breadcrumb"><span class="link-cell" onclick="navigate('awards')">Awarded Grants</span> › <span id="awd-breadcrumb">Food Security Grant</span></div>
+        <div class="toolbar-actions"><button class="tb-btn tb-primary"> Save</button><button class="tb-btn"> Delete</button></div>
+      </div>
+      <div class="alert-bar danger" id="awd-alert" style="margin:0 16px 12px">(!) Q1 Progress Report is overdue — was due May 15, 2026</div>
+      <div class="detail-header-bar">
+        <div class="detail-title-block">
+          <div class="detail-main-title" id="awd-title">Food Security Grant</div>
+          <div class="detail-sub-title"><span class="link-cell" id="awd-funder-link">Harvest Foundation</span> · Restricted · Apr 2026 – Mar 2027</div>
+        </div>
+        <span class="badge badge-green" id="awd-status-badge">Active</span>
+      </div>
+      <div class="tabs-bar">
+        <div class="tab active" onclick="switchTab(this,'awt-summary')">Summary</div>
+        <div class="tab" onclick="switchTab(this,'awt-budget')">Budget</div>
+        <div class="tab" onclick="switchTab(this,'awt-reports')">Reports</div>
+        <div class="tab" onclick="switchTab(this,'awt-deliverables')">Deliverables</div>
+        <div class="tab" onclick="switchTab(this,'awt-documents')">Documents</div>
+        <div class="tab" onclick="switchTab(this,'awt-activity')">Activity</div>
+      </div>
+      <div id="awt-summary" class="tab-content">
+        <div class="form-section-grid">
+          <div class="form-section">
+            <div class="form-section-title">Award Details</div>
+            <div class="field-row"><div class="field-group"><div class="field-lbl">Award Amount</div><div class="field-val primary-val">$90,000</div></div><div class="field-group"><div class="field-lbl">Grant Number</div><div class="field-val">HF-2026-0041</div></div></div>
+            <div class="field-row"><div class="field-group"><div class="field-lbl">Start Date</div><div class="field-val">Apr 1, 2026</div></div><div class="field-group"><div class="field-lbl">End Date</div><div class="field-val">Mar 31, 2027</div></div></div>
+            <div class="field-row"><div class="field-group"><div class="field-lbl">Fund Type</div><div class="field-val">Restricted</div></div><div class="field-group"><div class="field-lbl">Agreement Signed</div><div class="field-val"> Apr 5, 2026</div></div></div>
+            <div class="field-row"><div class="field-group"><div class="field-lbl">Grant Manager</div><div class="field-val">Riya Sharma</div></div><div class="field-group"><div class="field-lbl">Renewal Due</div><div class="field-val">Jan 2027</div></div></div>
+          </div>
+          <div class="form-section">
+            <div class="form-section-title">Spend Summary</div>
+            <div class="spend-summary">
+              <div class="spend-big">$64,800 <span class="spend-of">of $90,000</span></div>
+              <div class="progress-bar" style="height:14px;margin:10px 0"><div class="pfill green" style="width:72%"></div></div>
+              <div class="spend-stats">
+                <div><div class="spend-stat-val green-text">72%</div><div class="spend-stat-lbl">Spent</div></div>
+                <div><div class="spend-stat-val">$25,200</div><div class="spend-stat-lbl">Remaining</div></div>
+                <div><div class="spend-stat-val">10 mo</div><div class="spend-stat-lbl">Left</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="awt-budget" class="tab-content" style="display:none">
+        <div class="page-toolbar" style="margin-bottom:10px"><button class="tb-btn">+ Add Line</button></div>
+        <table class="data-table">
+          <thead><tr><th><input type="checkbox"></th><th>Budget Category ∨</th><th>Approved ∨</th><th>Actual Spent ∨</th><th>Variance ∨</th><th>Variance % ∨</th><th>Status ∨</th></tr></thead>
+          <tbody>
+            <tr><td><input type="checkbox"></td><td>Program Staff Salaries</td><td>$40,000</td><td>$30,000</td><td class="green-text">$10,000</td><td>25%</td><td><span class="badge badge-green">On Track</span></td></tr>
+            <tr><td><input type="checkbox"></td><td>Fringe Benefits</td><td>$8,000</td><td>$6,200</td><td class="green-text">$1,800</td><td>22.5%</td><td><span class="badge badge-green">On Track</span></td></tr>
+            <tr><td><input type="checkbox"></td><td>Consultants</td><td>$12,000</td><td>$14,500</td><td class="danger-text">-$2,500</td><td>-20.8%</td><td><span class="badge badge-red">Over Budget</span></td></tr>
+            <tr><td><input type="checkbox"></td><td>Travel</td><td>$5,000</td><td>$3,100</td><td class="green-text">$1,900</td><td>38%</td><td><span class="badge badge-green">On Track</span></td></tr>
+            <tr><td><input type="checkbox"></td><td>Supplies & Materials</td><td>$10,000</td><td>$7,800</td><td class="green-text">$2,200</td><td>22%</td><td><span class="badge badge-green">On Track</span></td></tr>
+            <tr><td><input type="checkbox"></td><td>Indirect / Overhead</td><td>$9,000</td><td>$3,200</td><td class="green-text">$5,800</td><td>64.4%</td><td><span class="badge badge-yellow">Under-utilized</span></td></tr>
+            <tr><td><input type="checkbox"></td><td>Other</td><td>$6,000</td><td>$0</td><td class="green-text">$6,000</td><td>100%</td><td><span class="badge badge-gray">Not Started</span></td></tr>
+            <tr style="font-weight:700;background:#f8f9fa"><td></td><td>TOTAL</td><td>$90,000</td><td>$64,800</td><td class="green-text">$25,200</td><td>28%</td><td><span class="badge badge-green">On Track</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div id="awt-reports" class="tab-content" style="display:none">
+        <div class="page-toolbar" style="margin-bottom:10px"><button class="tb-btn">+ Add Report</button></div>
+        <table class="data-table">
+          <thead><tr><th><input type="checkbox"></th><th>Report Name ∨</th><th>Type ∨</th><th>Due Date ∨</th><th>Period ∨</th><th>Status ∨</th><th>Assigned ∨</th></tr></thead>
+          <tbody>
+            <tr><td><input type="checkbox"></td><td class="link-cell">Q1 Progress Report</td><td><span class="badge badge-orange">Progress</span></td><td class="danger-text">May 15, 2026 (!)</td><td>Apr–May 2026</td><td><span class="badge badge-red">Overdue</span></td><td>Riya Sharma</td></tr>
+            <tr><td><input type="checkbox"></td><td class="link-cell">Q2 Financial Report</td><td><span class="badge badge-blue">Financial</span></td><td>Jul 15, 2026</td><td>Apr–Jun 2026</td><td><span class="badge badge-gray">Not Started</span></td><td>Riya Sharma</td></tr>
+            <tr><td><input type="checkbox"></td><td class="link-cell">Mid-Year Report</td><td><span class="badge badge-orange">Progress</span></td><td>Oct 1, 2026</td><td>Apr–Sep 2026</td><td><span class="badge badge-gray">Not Started</span></td><td>Riya Sharma</td></tr>
+            <tr><td><input type="checkbox"></td><td class="link-cell">Final Report</td><td><span class="badge badge-purple">Final</span></td><td>Apr 30, 2027</td><td>Full Period</td><td><span class="badge badge-gray">Not Started</span></td><td>Riya Sharma</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div id="awt-deliverables" class="tab-content" style="display:none">
+        <div class="page-toolbar" style="margin-bottom:10px"><button class="tb-btn">+ Add Deliverable</button></div>
+        <table class="data-table">
+          <thead><tr><th><input type="checkbox"></th><th>Deliverable ∨</th><th>Type ∨</th><th>Due Date ∨</th><th>Status ∨</th><th>Assigned ∨</th></tr></thead>
+          <tbody>
+            <tr><td><input type="checkbox"></td><td class="link-cell">Partner MOU signed</td><td><span class="badge badge-purple">Milestone</span></td><td class="danger-text">May 15, 2026 (!)</td><td><span class="badge badge-red">Overdue</span></td><td>Riya Sharma</td></tr>
+            <tr><td><input type="checkbox"></td><td class="link-cell">Serve 500 beneficiaries</td><td><span class="badge badge-teal">Outcome</span></td><td>Jun 30, 2026</td><td><span class="badge badge-yellow">In Progress</span></td><td>Riya Sharma</td></tr>
+            <tr><td><input type="checkbox"></td><td class="link-cell">Community needs assessment</td><td><span class="badge badge-blue">Output</span></td><td>May 31, 2026</td><td><span class="badge badge-green">Completed</span></td><td>Arjun Kumar</td></tr>
+            <tr><td><input type="checkbox"></td><td class="link-cell">Hire 2 program staff</td><td><span class="badge badge-purple">Milestone</span></td><td>Apr 30, 2026</td><td><span class="badge badge-green">Completed</span></td><td>Neha Patel</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div id="awt-documents" class="tab-content" style="display:none">
+        <div class="page-toolbar" style="margin-bottom:10px"><button class="tb-btn">+ Upload</button></div>
+        <table class="data-table">
+          <thead><tr><th><input type="checkbox"></th><th>Document ∨</th><th>Type ∨</th><th>Version ∨</th><th>Date ∨</th><th>By ∨</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr onclick="navigate('documents')"><td><input type="checkbox"></td><td class="link-cell">Award_Letter_HF2026.pdf</td><td><span class="badge badge-green">Award Letter</span></td><td>Final</td><td>Apr 5, 2026</td><td>Riya Sharma</td><td><button class="tb-btn">Download</button></td></tr>
+            <tr onclick="navigate('documents')"><td><input type="checkbox"></td><td class="link-cell">Grant_Agreement_Signed.pdf</td><td><span class="badge badge-blue">Agreement</span></td><td>Final</td><td>Apr 5, 2026</td><td>Riya Sharma</td><td><button class="tb-btn">Download</button></td></tr>
+            <tr onclick="navigate('documents')"><td><input type="checkbox"></td><td class="link-cell">Approved_Budget_HF2026.xlsx</td><td><span class="badge badge-orange">Budget</span></td><td>v1</td><td>Apr 8, 2026</td><td>Arjun Kumar</td><td><button class="tb-btn">Download</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div id="awt-activity" class="tab-content" style="display:none">
+        <div class="page-toolbar" style="margin-bottom:10px"><button class="tb-btn" onclick="openModal('modal-new-activity')">+ Log Activity</button></div>
+        <div class="act-item"><div class="act-dot green"></div><div><div class="act-text"><b>Award</b> — Grant awarded $90,000 by Harvest Foundation</div><div class="act-time">Apr 5, 2026 · Riya Sharma</div></div></div>
+        <div class="act-item"><div class="act-dot blue"></div><div><div class="act-text"><b>Email</b> — Thank you note sent to Robert Osei</div><div class="act-time">Apr 6, 2026 · Riya Sharma</div></div></div>
+      </div>
+    </div>
+
+    <!-- ===== BUDGET TRACKER ===== -->
+    <div id="page-budget" class="page">
+      <div class="page-toolbar">
+        <div class="breadcrumb">Budget Tracker ∨</div>
+        <div class="toolbar-actions"><button class="tb-btn">↻ Refresh</button></div>
+        <div class="toolbar-right"><input class="tb-search" placeholder="Search..."></div>
+      </div>
+      <div class="list-view">
+        <table class="data-table">
+          <thead><tr><th><input type="checkbox"></th><th>Grant ∨</th><th>Funder ∨</th><th>Approved ∨</th><th>Spent ∨</th><th>Remaining ∨</th><th>% Used ∨</th><th>End Date ∨</th><th>Health ∨</th></tr></thead>
+          <tbody>
+            <tr onclick="showAwardDetail('aw1')"><td><input type="checkbox"></td><td class="link-cell">Food Security Grant</td><td class="link-cell" onclick="event.stopPropagation();showFunderDetail('f5')">Harvest Foundation</td><td>$90,000</td><td>$64,800</td><td>$25,200</td><td>72%</td><td>Mar 2027</td><td><span class="badge badge-green">Healthy</span></td></tr>
+            <tr onclick="showAwardDetail('aw2')"><td><input type="checkbox"></td><td class="link-cell">Rural Health Access</td><td class="link-cell" onclick="event.stopPropagation();showFunderDetail('f2')">Meridian Trust</td><td>$65,000</td><td>$35,750</td><td>$29,250</td><td>55%</td><td>Feb 2027</td><td><span class="badge badge-green">Healthy</span></td></tr>
+            <tr onclick="showAwardDetail('aw3')"><td><input type="checkbox"></td><td class="link-cell">Women Empowerment Fund</td><td class="link-cell" onclick="event.stopPropagation();showFunderDetail('f3')">Lakewood Foundation</td><td>$75,000</td><td>$70,500</td><td>$4,500</td><td>94%</td><td>Dec 2026</td><td><span class="badge badge-red">At Risk</span></td></tr>
+            <tr onclick="showAwardDetail('aw4')"><td><input type="checkbox"></td><td class="link-cell">After School Program</td><td class="link-cell" onclick="event.stopPropagation();showFunderDetail('f1')">Sunrise Foundation</td><td>$120,000</td><td>$120,000</td><td>$0</td><td>100%</td><td>Dec 2025</td><td><span class="badge badge-gray">Completed</span></td></tr>
+          </tbody>
+        </table>
+        <div class="row-count">Rows: 4</div>
+      </div>
+    </div>
+
+    <!-- ===== REPORTS ===== -->
+    <div id="page-reports" class="page">
+      <div class="page-toolbar">
+        <div class="breadcrumb">Grant Reports ∨</div>
+        <div class="toolbar-actions"><button class="tb-btn">+ New</button><button class="tb-btn">↻ Refresh</button></div>
+        <div class="toolbar-right"><input class="tb-search" placeholder="Search..." oninput="filterTable(this,'tbl-reports')"></div>
+      </div>
+      <div class="alert-bar danger" style="margin:0 0 8px">(!) 2 reports are overdue — immediate action required</div>
+      <div class="list-view">
+        <table class="data-table" id="tbl-reports">
+          <thead><tr><th><input type="checkbox"></th><th>Report Name ∨</th><th>Grant ∨</th><th>Type ∨</th><th>Due Date ∨</th><th>Status ∨</th><th>Assigned ∨</th></tr></thead>
+          <tbody>
+            <tr onclick="showAwardDetail('aw1')"><td><input type="checkbox"></td><td class="link-cell">Q1 Progress Report</td><td class="link-cell" onclick="event.stopPropagation();showAwardDetail('aw1')">Food Security Grant</td><td><span class="badge badge-orange">Progress</span></td><td class="danger-text">May 15, 2026 (!)</td><td><span class="badge badge-red">Overdue</span></td><td>Riya Sharma</td></tr>
+            <tr onclick="showAwardDetail('aw4')"><td><input type="checkbox"></td><td class="link-cell">Final Report</td><td class="link-cell" onclick="event.stopPropagation();showAwardDetail('aw4')">After School Program</td><td><span class="badge badge-purple">Final</span></td><td class="danger-text">Jan 31, 2026 (!)</td><td><span class="badge badge-red">Overdue</span></td><td>Arjun Kumar</td></tr>
+            <tr onclick="showAwardDetail('aw1')"><td><input type="checkbox"></td><td class="link-cell">Q2 Financial Report</td><td class="link-cell" onclick="event.stopPropagation();showAwardDetail('aw1')">Food Security Grant</td><td><span class="badge badge-blue">Financial</span></td><td>Jul 15, 2026</td><td><span class="badge badge-gray">Not Started</span></td><td>Riya Sharma</td></tr>
+            <tr onclick="showAwardDetail('aw2')"><td><input type="checkbox"></td><td class="link-cell">Q1 Progress Report</td><td class="link-cell" onclick="event.stopPropagation();showAwardDetail('aw2')">Rural Health Access</td><td><span class="badge badge-orange">Progress</span></td><td>Jun 30, 2026</td><td><span class="badge badge-yellow">In Progress</span></td><td>Neha Patel</td></tr>
+            <tr onclick="showAwardDetail('aw3')"><td><input type="checkbox"></td><td class="link-cell">Mid-Year Report</td><td class="link-cell" onclick="event.stopPropagation();showAwardDetail('aw3')">Women Empowerment</td><td><span class="badge badge-orange">Progress</span></td><td>Jul 1, 2026</td><td><span class="badge badge-gray">Not Started</span></td><td>Neha Patel</td></tr>
+          </tbody>
+        </table>
+        <div class="row-count">Rows: 5</div>
+      </div>
+    </div>
+
+    <!-- ===== DELIVERABLES ===== -->
+    <div id="page-deliverables" class="page">
+      <div class="page-toolbar">
+        <div class="breadcrumb">Deliverables & Milestones ∨</div>
+        <div class="toolbar-actions"><button class="tb-btn">+ New</button><button class="tb-btn">↻ Refresh</button></div>
+        <div class="toolbar-right"><input class="tb-search" placeholder="Search..."></div>
+      </div>
+      <div class="list-view">
+        <table class="data-table">
+          <thead><tr><th><input type="checkbox"></th><th>Deliverable ∨</th><th>Grant ∨</th><th>Type ∨</th><th>Due Date ∨</th><th>Status ∨</th><th>Assigned ∨</th></tr></thead>
+          <tbody>
+            <tr onclick="showAwardDetail('aw1')"><td><input type="checkbox"></td><td class="link-cell">Partner MOU signed</td><td class="link-cell" onclick="event.stopPropagation();showAwardDetail('aw1')">Food Security Grant</td><td><span class="badge badge-purple">Milestone</span></td><td class="danger-text">May 15, 2026 (!)</td><td><span class="badge badge-red">Overdue</span></td><td>Riya Sharma</td></tr>
+            <tr onclick="showAwardDetail('aw1')"><td><input type="checkbox"></td><td class="link-cell">Serve 500 beneficiaries</td><td class="link-cell" onclick="event.stopPropagation();showAwardDetail('aw1')">Food Security Grant</td><td><span class="badge badge-teal">Outcome</span></td><td>Jun 30, 2026</td><td><span class="badge badge-yellow">In Progress</span></td><td>Riya Sharma</td></tr>
+            <tr onclick="showOppDetail('opp1')"><td><input type="checkbox"></td><td class="link-cell">Beneficiary Count — May</td><td class="link-cell" onclick="event.stopPropagation();showOppDetail('opp1')">Youth Education Initiative</td><td><span class="badge badge-teal">Outcome</span></td><td>May 31, 2026</td><td><span class="badge badge-yellow">In Progress</span></td><td>Arjun Kumar</td></tr>
+            <tr onclick="showAwardDetail('aw1')"><td><input type="checkbox"></td><td class="link-cell">Community needs assessment</td><td class="link-cell" onclick="event.stopPropagation();showAwardDetail('aw1')">Food Security Grant</td><td><span class="badge badge-blue">Output</span></td><td>May 31, 2026</td><td><span class="badge badge-green">Completed</span></td><td>Arjun Kumar</td></tr>
+            <tr onclick="showAwardDetail('aw1')"><td><input type="checkbox"></td><td class="link-cell">Hire 2 program staff</td><td class="link-cell" onclick="event.stopPropagation();showAwardDetail('aw1')">Food Security Grant</td><td><span class="badge badge-purple">Milestone</span></td><td>Apr 30, 2026</td><td><span class="badge badge-green">Completed</span></td><td>Neha Patel</td></tr>
+            <tr onclick="showAwardDetail('aw3')"><td><input type="checkbox"></td><td class="link-cell">Training workshop — 100 women</td><td class="link-cell" onclick="event.stopPropagation();showAwardDetail('aw3')">Women Empowerment Fund</td><td><span class="badge badge-teal">Outcome</span></td><td>Aug 1, 2026</td><td><span class="badge badge-gray">Not Started</span></td><td>Neha Patel</td></tr>
+          </tbody>
+        </table>
+        <div class="row-count">Rows: 6</div>
+      </div>
+    </div>
+
+    <!-- ===== DOCUMENTS ===== -->
+    <div id="page-documents" class="page">
+      <div class="page-toolbar">
+        <div class="breadcrumb">Documents ∨</div>
+        <div class="toolbar-actions"><button class="tb-btn">+ Upload</button><button class="tb-btn">↻ Refresh</button></div>
+        <div class="toolbar-right"><input class="tb-search" placeholder="Search..."></div>
+      </div>
+      <div class="list-view">
+        <table class="data-table">
+          <thead><tr><th><input type="checkbox"></th><th>Document Name ∨</th><th>Type ∨</th><th>Related Grant ∨</th><th>Version ∨</th><th>Date ∨</th><th>Uploaded By ∨</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr onclick="showAwardDetail('aw1')"><td><input type="checkbox"></td><td class="link-cell">Award_Letter_HF2026.pdf</td><td><span class="badge badge-green">Award Letter</span></td><td class="link-cell" onclick="event.stopPropagation();showAwardDetail('aw1')">Food Security Grant</td><td>Final</td><td>Apr 5, 2026</td><td>Riya Sharma</td><td><button class="tb-btn">Download</button></td></tr>
+            <tr onclick="showAwardDetail('aw1')"><td><input type="checkbox"></td><td class="link-cell">Grant_Agreement_Signed.pdf</td><td><span class="badge badge-blue">Agreement</span></td><td class="link-cell" onclick="event.stopPropagation();showAwardDetail('aw1')">Food Security Grant</td><td>Final</td><td>Apr 5, 2026</td><td>Riya Sharma</td><td><button class="tb-btn">Download</button></td></tr>
+            <tr onclick="showOppDetail('opp1')"><td><input type="checkbox"></td><td class="link-cell">Youth_Education_LOI_v2.pdf</td><td><span class="badge badge-orange">LOI</span></td><td class="link-cell" onclick="event.stopPropagation();showOppDetail('opp1')">Youth Education Initiative</td><td>v2</td><td>Apr 1, 2026</td><td>Arjun Kumar</td><td><button class="tb-btn">Download</button></td></tr>
+            <tr onclick="showOppDetail('opp1')"><td><input type="checkbox"></td><td class="link-cell">Full_Proposal_DRAFT.docx</td><td><span class="badge badge-blue">Proposal</span></td><td class="link-cell" onclick="event.stopPropagation();showOppDetail('opp1')">Youth Education Initiative</td><td>Draft</td><td>May 15, 2026</td><td>Arjun Kumar</td><td><button class="tb-btn">Download</button></td></tr>
+            <tr onclick="showAwardDetail('aw2')"><td><input type="checkbox"></td><td class="link-cell">Rural_Health_Agreement.pdf</td><td><span class="badge badge-blue">Agreement</span></td><td class="link-cell" onclick="event.stopPropagation();showAwardDetail('aw2')">Rural Health Access</td><td>Final</td><td>Mar 5, 2026</td><td>Neha Patel</td><td><button class="tb-btn">Download</button></td></tr>
+            <tr onclick="showAwardDetail('aw3')"><td><input type="checkbox"></td><td class="link-cell">WEF_Award_Letter.pdf</td><td><span class="badge badge-green">Award Letter</span></td><td class="link-cell" onclick="event.stopPropagation();showAwardDetail('aw3')">Women Empowerment Fund</td><td>Final</td><td>Jan 10, 2026</td><td>Neha Patel</td><td><button class="tb-btn">Download</button></td></tr>
+          </tbody>
+        </table>
+        <div class="row-count">Rows: 6</div>
+      </div>
+    </div>
+
+    <!-- ===== ACTIVITIES ===== -->
+    <div id="page-activities" class="page">
+      <div class="page-toolbar">
+        <div class="breadcrumb">Activities & Notes ∨</div>
+        <div class="toolbar-actions"><button class="tb-btn" onclick="openModal('modal-new-activity')">+ Log Activity</button><button class="tb-btn">↻ Refresh</button></div>
+        <div class="toolbar-right"><input class="tb-search" placeholder="Search..."></div>
+      </div>
+      <div class="list-view">
+        <table class="data-table">
+          <thead><tr><th><input type="checkbox"></th><th>Type ∨</th><th>Description ∨</th><th>Related Grant ∨</th><th>Date ∨</th><th>Staff ∨</th></tr></thead>
+          <tbody>
+            <tr onclick="showAwardDetail('aw1')"><td><input type="checkbox"></td><td><span class="badge badge-green">Award</span></td><td>Food Security Grant awarded — $90,000</td><td class="link-cell" onclick="event.stopPropagation();showAwardDetail('aw1')">Food Security Grant</td><td>May 21, 2026</td><td>Riya Sharma</td></tr>
+            <tr onclick="showOppDetail('opp1')"><td><input type="checkbox"></td><td><span class="badge badge-blue">Call</span></td><td>Spoke with Sarah Johnson about outcome metrics</td><td class="link-cell" onclick="event.stopPropagation();showOppDetail('opp1')">Youth Education Initiative</td><td>May 12, 2026</td><td>Arjun Kumar</td></tr>
+            <tr onclick="showOppDetail('opp2')"><td><input type="checkbox"></td><td><span class="badge badge-orange">Submission</span></td><td>LOI submitted to Meridian Trust</td><td class="link-cell" onclick="event.stopPropagation();showOppDetail('opp2')">Community Health Program</td><td>May 5, 2026</td><td>Riya Sharma</td></tr>
+            <tr onclick="showAwardDetail('aw2')"><td><input type="checkbox"></td><td><span class="badge badge-gray">Note</span></td><td>Lakewood Foundation reviewing application</td><td class="link-cell" onclick="event.stopPropagation();showAwardDetail('aw2')">Women Empowerment Fund</td><td>May 3, 2026</td><td>Neha Patel</td></tr>
+            <tr onclick="showAwardDetail('aw1')"><td><input type="checkbox"></td><td><span class="badge badge-blue">Email</span></td><td>Thank you note sent to Robert Osei</td><td class="link-cell" onclick="event.stopPropagation();showAwardDetail('aw1')">Food Security Grant</td><td>Apr 6, 2026</td><td>Riya Sharma</td></tr>
+            <tr onclick="showAwardDetail('aw2')"><td><input type="checkbox"></td><td><span class="badge badge-green">Award</span></td><td>Rural Health Access awarded — $65,000</td><td class="link-cell" onclick="event.stopPropagation();showAwardDetail('aw2')">Rural Health Access</td><td>Mar 5, 2026</td><td>Neha Patel</td></tr>
+          </tbody>
+        </table>
+        <div class="row-count">Rows: 6</div>
+      </div>
+    </div>
+
+  </div><!-- end content-area -->
+</div><!-- end layout -->
+
+<!-- MODALS -->
+<div class="modal-overlay" id="modal-new-opportunity"><div class="modal">
+  <div class="modal-hdr">New Grant Opportunity <button class="modal-close" onclick="closeModal('modal-new-opportunity')">×</button></div>
+  <div class="form-row2"><div class="form-group"><label>Opportunity Name</label><input type="text" placeholder="e.g. Youth Education Initiative"></div><div class="form-group"><label>Funder</label><select><option>Sunrise Foundation</option><option>Meridian Trust</option><option>Lakewood Foundation</option><option>TechBridge Grants</option><option>Harvest Foundation</option></select></div></div>
+  <div class="form-row2"><div class="form-group"><label>Grant Type</label><select><option>Project Grant</option><option>General Operating</option><option>Capacity Building</option><option>Research</option></select></div><div class="form-group"><label>Amount Requested</label><input type="number" placeholder="0"></div></div>
+  <div class="form-row2"><div class="form-group"><label>LOI Deadline</label><input type="date"></div><div class="form-group"><label>Application Deadline</label><input type="date"></div></div>
+  <div class="form-row2"><div class="form-group"><label>Stage</label><select><option>Prospect</option><option>LOI Submitted</option><option>Full Proposal</option><option>Submitted</option><option>Decision Pending</option></select></div><div class="form-group"><label>Assigned Staff</label><select><option>Arjun Kumar</option><option>Riya Sharma</option><option>Neha Patel</option></select></div></div>
+  <div class="form-group"><label>Notes</label><textarea placeholder="Notes about this opportunity..."></textarea></div>
+  <div class="modal-footer"><button class="tb-btn" onclick="closeModal('modal-new-opportunity')">Cancel</button><button class="tb-btn tb-primary" onclick="closeModal('modal-new-opportunity')">Save</button></div>
+</div></div>
+
+<div class="modal-overlay" id="modal-new-funder"><div class="modal">
+  <div class="modal-hdr">Add New Funder <button class="modal-close" onclick="closeModal('modal-new-funder')">×</button></div>
+  <div class="form-row2"><div class="form-group"><label>Funder Name</label><input type="text"></div><div class="form-group"><label>Type</label><select><option>Foundation</option><option>Government</option><option>Corporate</option><option>Trust</option></select></div></div>
+  <div class="form-row2"><div class="form-group"><label>Country</label><select><option>USA</option><option>Canada</option><option>India</option><option>UK</option></select></div><div class="form-group"><label>Application Cycle</label><select><option>Rolling</option><option>Annual</option><option>Bi-Annual</option></select></div></div>
+  <div class="form-row2"><div class="form-group"><label>Website</label><input type="text"></div><div class="form-group"><label>Email</label><input type="email"></div></div>
+  <div class="form-row2"><div class="form-group"><label>Min Grant</label><input type="number"></div><div class="form-group"><label>Max Grant</label><input type="number"></div></div>
+  <div class="form-group"><label>Focus Areas</label><input type="text" placeholder="e.g. Education, Youth"></div>
+  <div class="form-group"><label>Notes</label><textarea></textarea></div>
+  <div class="modal-footer"><button class="tb-btn" onclick="closeModal('modal-new-funder')">Cancel</button><button class="tb-btn tb-primary" onclick="closeModal('modal-new-funder')">Save</button></div>
+</div></div>
+
+<div class="modal-overlay" id="modal-new-contact"><div class="modal">
+  <div class="modal-hdr">Add Grant Contact <button class="modal-close" onclick="closeModal('modal-new-contact')">×</button></div>
+  <div class="form-row2"><div class="form-group"><label>First Name</label><input type="text"></div><div class="form-group"><label>Last Name</label><input type="text"></div></div>
+  <div class="form-row2"><div class="form-group"><label>Funder</label><select><option>Sunrise Foundation</option><option>Meridian Trust</option><option>Lakewood Foundation</option><option>TechBridge Grants</option><option>Harvest Foundation</option></select></div><div class="form-group"><label>Role</label><select><option>Program Officer</option><option>Grants Manager</option><option>Executive Director</option><option>Finance Officer</option></select></div></div>
+  <div class="form-row2"><div class="form-group"><label>Email</label><input type="email"></div><div class="form-group"><label>Phone</label><input type="tel"></div></div>
+  <div class="form-group"><label>Notes</label><textarea></textarea></div>
+  <div class="modal-footer"><button class="tb-btn" onclick="closeModal('modal-new-contact')">Cancel</button><button class="tb-btn tb-primary" onclick="closeModal('modal-new-contact')">Save</button></div>
+</div></div>
+
+<div class="modal-overlay" id="modal-new-activity"><div class="modal">
+  <div class="modal-hdr">Log Activity <button class="modal-close" onclick="closeModal('modal-new-activity')">×</button></div>
+  <div class="form-row2"><div class="form-group"><label>Type</label><select><option>Call</option><option>Email</option><option>Meeting</option><option>Note</option><option>Submission</option></select></div><div class="form-group"><label>Date</label><input type="date"></div></div>
+  <div class="form-row2"><div class="form-group"><label>Related Grant</label><select><option>Food Security Grant</option><option>Youth Education Initiative</option><option>Community Health Program</option><option>Women Empowerment Fund</option><option>Rural Health Access</option></select></div><div class="form-group"><label>Staff</label><select><option>Arjun Kumar</option><option>Riya Sharma</option><option>Neha Patel</option></select></div></div>
+  <div class="form-group"><label>Description</label><textarea placeholder="What happened..."></textarea></div>
+  <div class="modal-footer"><button class="tb-btn" onclick="closeModal('modal-new-activity')">Cancel</button><button class="tb-btn tb-primary" onclick="closeModal('modal-new-activity')">Save</button></div>
+</div></div>
+
+<script src="app.js"></script>
+</body>
+</html>
